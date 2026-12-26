@@ -9,8 +9,6 @@ links:
   - { text: printpilot.app, href: "https://printpilot.app" }
 images:
   - { src: /img/printpilot.webp, alt: "The Printpilot home page" }
-ask:
-  - Why Etsy?
 ---
 
 I already have a print-on-demand shop on Etsy that's run entirely by AI agents. It's made about $1,500 in revenue so far. I only step in for customer service, because Etsy's API doesn't expose that. Printpilot is that idea, built for other sellers.

@@ -9,9 +9,6 @@ images:
   - { src: /img/badge-help.webp, alt: "Badge screen reading: Op 3 needs help", round: true }
   - { src: /img/badge-summon.webp, alt: "Badge screen summoning the wearer to a room", round: true }
   - { src: /img/badge-recording.webp, alt: "Badge screen recording a spoken reply", round: true }
-ask:
-  - Why hardware, when the app already sends alerts?
-  - What broke the first time you ran it on the real watch?
 ---
 
 When a hygienist is working in someone's mouth, their gloves are contaminated and they can't exactly get up to go check a screen. The badge lets them get messages and answer them right from their wrist.
