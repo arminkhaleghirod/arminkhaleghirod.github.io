@@ -1,0 +1,9 @@
+---
+// A gap for Armin's own words. Nothing gets written here for him.
+interface Props { ask: string[] }
+const { ask } = Astro.props;
+---
+<div class="blank">
+  <p class="blank-tag">Armin writes this</p>
+  {ask.map((q) => <p>{q}</p>)}
+</div>

@@ -1,0 +1,58 @@
+---
+import Page from '../layouts/Page.astro';
+import Engine from '../components/Engine.astro';
+import Facts from '../components/Facts.astro';
+import Figure from '../components/Figure.astro';
+import { getProjects } from '../projects';
+import { small } from '../small-parts';
+const projects = await getProjects();
+---
+<Page title="Armin Khaleghirod" description="I build software and businesses. Currently building OperatoryView, modernizing how dental practices operate.">
+  <section class="hero">
+    <div class="hero-words">
+      <h1>Armin Khaleghirod</h1>
+      <p class="intro">I build software and businesses. Currently building OperatoryView, modernizing how dental practices operate.</p>
+    </div>
+    <Engine projects={projects} />
+    <p class="hero-note">A straight-six from <a href="https://arminkhaleghirod.github.io/firing-order-3d/">Firing Order 3D</a>.</p>
+  </section>
+
+  <section id="projects" class="projects" aria-label="Projects">
+    {projects.map((p) => (
+      <article class:list={['project', p.data.part === 1 && 'lead']}>
+        <div class="project-words">
+          <h2><a href={`/projects/${p.id}/`}><span class="n">{p.data.part}</span> {p.data.name}</a></h2>
+          <p class="kind">{p.data.kind}</p>
+          <Facts project={p} />
+          <p class="links">
+            {p.data.links.map((l) => <a href={l.href}>{l.text}</a>)}
+            <a href={`/projects/${p.id}/`}>Read about it</a>
+          </p>
+        </div>
+        <Figure project={p} />
+      </article>
+    ))}
+  </section>
+
+  <section class="small" aria-labelledby="small-h">
+    <h2 id="small-h">Small parts</h2>
+    <ul>
+      {small.map((s) => (
+        <li>
+          <span class="small-name">{s.href ? <a href={s.href}>{s.name}</a> : s.name}</span>
+          <span>{s.what}</span>
+          <span class="when">{s.when}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="prose">
+      <p>When I’m not building stuff, I play soccer and video games. I have a crippling War Thunder addiction.</p>
+      <p>Next, I want to get better at hardware engineering.</p>
+    </div>
+    <p class="links"><a href="https://github.com/arminkhaleghirod">GitHub</a></p>
+  </section>
+</Page>

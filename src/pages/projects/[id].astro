@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import Blank from '../../components/Blank.astro';
+import Facts from '../../components/Facts.astro';
+import Figure from '../../components/Figure.astro';
+import { getProjects } from '../../projects';
+
+export async function getStaticPaths() {
+  const all = await getProjects();
+  return all.map((p, i) => ({ params: { id: p.id }, props: { p, next: all[(i + 1) % all.length] } }));
+}
+const { p, next } = Astro.props;
+const { Content } = await render(p);
+const written = Boolean(p.body?.trim());
+---
+<Page title={`${p.data.name} · Armin Khaleghirod`} description={p.data.kind}>
+  <article class="detail">
+    <header>
+      <h1><span class="n">{p.data.part}</span> {p.data.name}</h1>
+      <p class="kind">{p.data.kind}</p>
+      {p.data.links.length > 0 && <p class="links">{p.data.links.map((l) => <a href={l.href}>{l.text}</a>)}</p>}
+    </header>
+    <Figure project={p} />
+    <div class="detail-body">
+      <div class="prose">{written ? <Content /> : <Blank ask={p.data.ask} />}</div>
+      <Facts project={p} />
+    </div>
+    <p class="next"><a href={`/projects/${next.id}/`}>Next: {next.data.name}</a></p>
+  </article>
+</Page>

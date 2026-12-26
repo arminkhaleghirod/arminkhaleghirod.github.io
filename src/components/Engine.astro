@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+
+// Where each number sits, in the drawing's own pixels (1700 x 965): the spot on the engine, then the balloon.
+// `side` is which side of the balloon the name goes on.
+const spots: Record<number, { from: [number, number]; to: [number, number]; side: 'left' | 'right' | 'below' }> = {
+  1: { from: [858, 40], to: [1010, 40], side: 'right' },
+  2: { from: [850, 172], to: [1010, 152], side: 'right' },
+  3: { from: [860, 300], to: [1010, 272], side: 'right' },
+  4: { from: [1000, 505], to: [1090, 398], side: 'right' },
+  5: { from: [1410, 560], to: [1410, 700], side: 'below' },
+  6: { from: [1030, 770], to: [1130, 858], side: 'right' },
+  7: { from: [150, 812], to: [150, 900], side: 'right' },
+};
+const items = projects.map((p) => ({ p, n: p.data.part, ...spots[p.data.part] }));
+---
+<div class="engine">
+  <div class="engine-sheet">
+    <img src="/img/engine.webp" width="1700" height="965" alt="Exploded drawing of a turbocharged straight-six engine" fetchpriority="high" />
+    <svg viewBox="0 0 1700 965" aria-hidden="true">
+      {items.map(({ n, from, to }) => (
+        <g data-part={n}>
+          <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
+          <circle class="dot" cx={from[0]} cy={from[1]} r="6" />
+          <circle class="balloon" cx={to[0]} cy={to[1]} r="27" />
+          <text x={to[0]} y={to[1]}>{n}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <ol class="callouts" aria-label="Projects">
+    {items.map(({ p, n, to, side }) => (
+      <li class={side} style={`--x:${(to[0] / 17).toFixed(2)}%;--y:${(to[1] / 9.65).toFixed(2)}%`}>
+        <a href={`/projects/${p.id}/`} data-part={n}><span class="n">{n}</span><span class="t">{p.data.name}</span></a>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  // Pointing at a name marks its part on the drawing.
+  for (const a of document.querySelectorAll<HTMLElement>('.callouts a')) {
+    const g = document.querySelector(`.engine g[data-part="${a.dataset.part}"]`);
+    const set = (on: boolean) => () => g?.classList.toggle('on', on);
+    a.addEventListener('pointerenter', set(true)); a.addEventListener('pointerleave', set(false));
+    a.addEventListener('focus', set(true)); a.addEventListener('blur', set(false));
+  }
+</script>
