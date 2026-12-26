@@ -26,9 +26,18 @@ const { title, description } = Astro.props;
       <nav aria-label="Main">
         <a href="/#projects">Projects</a>
         <a href="/#about">About</a>
-        <a href="https://github.com/arminkhaleghirod">GitHub</a>
+        <a href="#contact">Contact</a>
       </nav>
     </header>
     <main id="main"><slot /></main>
+    <footer id="contact" class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><span>Email</span><a href="mailto:arminrod2011@gmail.com">arminrod2011@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/armin-khaleghirod-413a8943b">Armin Khaleghirod</a></li>
+        <li><span>Instagram</span><a href="https://www.instagram.com/armin_builds_stuff/">@armin_builds_stuff</a></li>
+        <li><span>GitHub</span><a href="https://github.com/arminkhaleghirod">arminkhaleghirod</a></li>
+      </ul>
+    </footer>
   </body>
 </html>
