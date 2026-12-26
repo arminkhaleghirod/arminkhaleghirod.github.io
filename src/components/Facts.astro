@@ -4,6 +4,7 @@ interface Props { project: CollectionEntry<'projects'> }
 const { data } = Astro.props.project;
 ---
 <dl class="facts">
+  {data.highlight && <div><dt>Highlight</dt><dd>{data.highlight}</dd></div>}
   <div><dt>Status</dt><dd>{data.status}</dd></div>
   <div><dt>Built with</dt><dd>{data.made}</dd></div>
   <div><dt>Started</dt><dd>{data.started}</dd></div>

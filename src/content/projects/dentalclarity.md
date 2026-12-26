@@ -3,13 +3,14 @@ name: DentalClarity
 part: 2
 kind: Treatment plans explained for patients
 status: Working prototype, made-up patients only
+highlight: 13 AI models tested, under 1¢ per presentation
 made: Rust, WebAssembly, SQLite
 started: November 2026
 links:
   - { text: Try the demo, href: "https://arminkhaleghirod.github.io/DentalClarity/" }
   - { text: Code, href: "https://github.com/arminkhaleghirod/DentalClarity" }
 images:
-  - { src: /img/dentalclarity.webp, alt: "A patient's plan in DentalClarity: a tooth chart with three teeth marked, a short summary and the estimated cost. Made-up patient." }
+  - { src: /img/dentalclarity.webp, size: [2360, 1840], alt: "A patient's plan in DentalClarity: a tooth chart with three teeth marked, a short summary and the estimated cost. Made-up patient." }
 ---
 
 It's for any dental practice. I made it because I found almost nothing that walks patients through their own treatment in a personal, easy to understand way. Most of what's out there has them watch generic videos that are hard to follow and detached from their actual treatment.

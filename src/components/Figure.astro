@@ -6,5 +6,5 @@ const { images, name, published } = Astro.props.project.data;
 {images.length === 0
   ? <div class="figure empty"><p>{published ? `Picture of ${name} goes here` : `${name} needs a picture or recording`}</p></div>
   : <div class:list={['figure', images[0].round && 'round']}>
-      {images.map((i) => <img src={i.src} alt={i.alt} loading="lazy" />)}
+      {images.map((i) => <img src={i.src} width={i.size[0]} height={i.size[1]} alt={i.alt} loading="lazy" />)}
     </div>}

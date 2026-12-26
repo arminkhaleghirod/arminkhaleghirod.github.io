@@ -3,6 +3,7 @@ import { render } from 'astro:content';
 import Page from '../../layouts/Page.astro';
 import Blank from '../../components/Blank.astro';
 import Facts from '../../components/Facts.astro';
+import ModelChart from '../../components/ModelChart.astro';
 import Figure from '../../components/Figure.astro';
 import { getProjects } from '../../projects';
 
@@ -26,6 +27,7 @@ const written = Boolean(p.body?.trim());
       <div class="prose">{written ? <Content /> : <Blank ask={p.data.ask} />}</div>
       <Facts project={p} />
     </div>
+    {p.id === 'dentalclarity' && <ModelChart />}
     <p class="next"><a href={`/projects/${next.id}/`}>Next: {next.data.name}</a></p>
   </article>
 </Page>

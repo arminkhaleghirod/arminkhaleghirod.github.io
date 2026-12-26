@@ -1,0 +1,53 @@
+---
+// DentalClarity's final test run: github.com/arminkhaleghirod/DentalClarity/blob/main/docs/RESULTS.md
+// [model, basic prompt, DentalClarity, dollars per DentalClarity presentation]
+const rows: [string, number, number, number][] = [
+  ['MiniMax m3.1 Flash', 105.6, 0, 0.0052],
+  ['MiMo v2.6 Flash', 69.4, 5.6, 0.0067],
+  ['Ripple 65b preview', 66.7, 0, 0.0243],
+  ['GLM 5.3 Flash', 44.4, 5.6, 0.0061],
+  ['DeepSeek v4.1 Flash', 36.1, 0, 0.0063],
+  ['GLM 5.3', 27.8, 0, 0.0183],
+  ['GPT-OSS 120b', 25, 0, 0.0131],
+  ['Claude Sonnet 5.5', 19.4, 0, 0.3903],
+  ['Claude Haiku 5.5', 19.4, 0, 0.0525],
+  ['GPT-6 Luna', 11.1, 0, 0.0047],
+  ['GPT-6 Luna Pro', 5.6, 0, 0.0151],
+  ['Claude Opus 5.5', 5.6, 2.8, 0.7033],
+  ['Tencent hy4 Flash', 2.8, 0, 0.0124],
+];
+const MAX = 110;
+const at = (v: number) => `${((v / MAX) * 100).toFixed(2)}%`;
+const cents = (d: number) => `${(d * 100).toFixed(d < 0.1 ? 1 : 0)}¢`;
+---
+<figure class="chart">
+  <table>
+    <caption>Unsafe or unsupported sentences shown per 100 presentations</caption>
+    <thead>
+      <tr>
+        <th scope="col">Model and cost per presentation</th>
+        <th scope="col" class="plot"><span class="visually-hidden">Chart</span><i style={`left:${at(0)}`}>0</i><i style={`left:${at(50)}`}>50</i><i style={`left:${at(100)}`}>100</i></th>
+        <th scope="col" class="num"><span class="key before"></span>Basic prompt</th>
+        <th scope="col" class="num"><span class="key after"></span>Dental&shy;Clarity</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map(([model, before, after, cost]) => (
+        <tr class:list={[model.startsWith('DeepSeek') && 'chosen']}>
+          <th scope="row">{model}{model.startsWith('DeepSeek') && ' (used in the app)'} <span>{cents(cost)}</span></th>
+          <td class="plot" aria-hidden="true">
+            <b style={`left:${at(after)};width:${at(before - after)}`}></b>
+            <span class="key before" style={`left:${at(before)}`}></span>
+            <span class="key after" style={`left:${at(after)}`}></span>
+          </td>
+          <td class="num">{before.toFixed(1)}</td>
+          <td class="num">{after.toFixed(1)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <figcaption>
+    36 made-up cases per model. The counting uses some of the same checks DentalClarity runs before it shows anything, so part of the gap is expected. It also held back 4% to 31% of sections, depending on the model.{' '}
+    <a href="https://github.com/arminkhaleghirod/DentalClarity/blob/main/docs/RESULTS.md">Full results</a>
+  </figcaption>
+</figure>

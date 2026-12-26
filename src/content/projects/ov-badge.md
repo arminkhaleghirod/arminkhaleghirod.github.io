@@ -3,12 +3,13 @@ name: OV Badge
 part: 3
 kind: Wrist alert device for dental offices
 status: Working prototype, on hold
+highlight: My own firmware, running on a real watch
 made: C++, ESP32-S3, M5Stack StopWatch
 started: October 2026
 images:
-  - { src: /img/badge-help.webp, alt: "Badge screen reading: Op 3 needs help", round: true }
-  - { src: /img/badge-summon.webp, alt: "Badge screen summoning the wearer to a room", round: true }
-  - { src: /img/badge-recording.webp, alt: "Badge screen recording a spoken reply", round: true }
+  - { src: /img/badge-help.webp, size: [514, 514], alt: "Badge screen reading: Op 3 needs help", round: true }
+  - { src: /img/badge-summon.webp, size: [514, 514], alt: "Badge screen summoning the wearer to a room", round: true }
+  - { src: /img/badge-recording.webp, size: [514, 514], alt: "Badge screen recording a spoken reply", round: true }
 ---
 
 When a hygienist is working in someone's mouth, their gloves are contaminated and they can't exactly get up to go check a screen. The badge lets them get messages and answer them right from their wrist.
